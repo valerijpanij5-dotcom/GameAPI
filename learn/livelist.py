@@ -1,0 +1,11 @@
+from tkinter import *
+window = Tk()
+window.title("Анкета")
+window.geometry("240x320")
+window.config(bg = "pink")
+b = Label(window, text = "Привіт!", font = "Arial 16 bold italic", fg = "purple", bg = "pink")
+b.pack()
+pib = input("Введіть своє ПІБ: ")
+c = Label(window, text = pib, font = "Arial 16 bold italic", fg = "purple", bg = "pink")
+c.pack()
+window.mainloop()

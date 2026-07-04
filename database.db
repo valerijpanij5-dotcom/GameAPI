@@ -1,0 +1,80 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+import sqlite3
+
+app = FastAPI()
+
+conn = sqlite3.connect("game.db", check_same_thread=False)
+cursor = conn.cursor()
+
+# Создание таблицы
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS players (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    level INTEGER,
+    coins INTEGER
+)
+""")
+conn.commit()
+
+
+class Player(BaseModel):
+    name: str
+    level: int
+    coins: int
+
+
+# Добавить игрока
+@app.post("/player")
+def create_player(player: Player):
+    cursor.execute(
+        "INSERT INTO players (name, level, coins) VALUES (?, ?, ?)",
+        (player.name, player.level, player.coins)
+    )
+    conn.commit()
+
+    return {
+        "success": True,
+        "message": f"Player {player.name} created successfully"
+    }
+
+
+# Получить всех игроков
+@app.get("/players")
+def get_players():
+    cursor.execute("SELECT id, name, level, coins FROM players")
+    rows = cursor.fetchall()
+
+    players = []
+
+    for row in rows:
+        players.append({
+            "id": row[0],
+            "name": row[1],
+            "level": row[2],
+            "coins": row[3]
+        })
+
+    return players
+
+
+# Получить игрока по ID
+@app.get("/player/{id}")
+def get_player(id: int):
+    cursor.execute(
+        "SELECT id, name, level, coins FROM players WHERE id = ?",
+        (id,)
+    )
+
+    row = cursor.fetchone()
+
+    if row is None:
+        return {"error": "Player not found"}
+
+    return {
+        "id": row[0],
+        "name": row[1],
+        "level": row[2],
+        "coins": row[3]
+    }

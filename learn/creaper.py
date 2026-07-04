@@ -1,0 +1,97 @@
+from turtle import*
+shape('triangle')
+shapesize(1)
+pensize(3)
+speed(3)
+bgcolor('orange')
+up()
+goto(-75,100)
+down()
+fillcolor('green')
+begin_fill()
+for i in range(4):
+    forward(150)
+    left(90)
+end_fill()
+for i in range(2):
+    forward(150)
+    left(90)
+up()
+forward(50)
+left(90)
+forward(40)
+down()
+fillcolor('black')
+begin_fill()
+for i in range(4):
+    forward(20)
+    left(90)
+end_fill()
+
+up()
+right(90)
+forward(50)
+down()
+fillcolor('black')
+begin_fill()
+for i in range(4):
+    forward(20)
+    left(90)
+end_fill()
+up()
+left(90)
+forward(70)
+down()
+
+backward(40)
+right(90)
+backward(50)
+left(90)
+forward(40)
+up()
+
+fillcolor('green')
+begin_fill()
+forward(40)
+down()
+forward(200)
+right(90)
+forward(50)
+right(90)
+forward(200)
+end_fill()
+
+right(90)
+forward(50)
+right(90)
+forward(200)
+forward(50)
+
+fillcolor('green')
+begin_fill()
+left(90)
+forward(50)
+left(90)
+forward(50)
+left(90)
+forward(50)
+end_fill()
+
+forward(100)
+fillcolor('green')
+begin_fill()
+left(90)
+forward(50)
+left(90)
+forward(50)
+left(90)
+forward(50)
+end_fill()
+a = input()
+
+
+
+
+
+
+
